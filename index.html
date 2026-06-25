@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Build Type — Just Construction</title>
+<meta name="description" content="The construction industry has seven types of builder. Find out which one you are.">
+<meta property="og:title" content="The Build Type — Just Construction">
+<meta property="og:description" content="10 questions. 2 minutes. Find out which type of builder you really are.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+@font-face {
+  font-family: 'EurostileExt';
+  src: url('EurostileExtended.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+:root {
+  --red:   #FF004A;
+  --black: #000000;
+  --void:  #070707;
+  --ink:   #0d0d0d;
+  --g1:    #141414;
+  --g2:    #1c1c1c;
+  --g3:    #2a2a2a;
+  --line:  #2e2e2e;
+  --mut:   #8a8a8a;
+  --mut2:  #5a5a5a;
+  --euro: 'EurostileExt','Arial Narrow',sans-serif;
+  --mont: 'Montserrat',sans-serif;
+  --mono: 'JetBrains Mono','Courier New',monospace;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  background:var(--void);
+  color:#fff;
+  font-family:var(--mont);
+  -webkit-font-smoothing:antialiased;
+  line-height:1.5;
+  min-height:100vh;
+}
+::selection{background:var(--red);color:#fff;}
+
+/* ── HAZARD STRIPE ── */
+.hazard{background-image:repeating-linear-gradient(-45deg,var(--red) 0 14px,#000 14px 28px);}
+
+/* ── MARQUEE ── */
+.marquee{overflow:hidden;background:#0a0a0a;border-top:2px solid var(--red);border-bottom:2px solid var(--red);white-space:nowrap;}
+.marquee-track{
+  display:inline-block;white-space:nowrap;
+  font-family:var(--euro);font-weight:700;text-transform:uppercase;
+  font-size:13px;letter-spacing:0.1em;padding:11px 0;
+  animation:marq 26s linear infinite;
+}
+.marquee:hover .marquee-track{animation-play-state:paused;}
+.marquee-track span{padding:0 14px;color:#fff;}
+.marquee-track .rd{color:var(--red);}
+@keyframes marq{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* ── BLINK ── */
+@keyframes blink{0%,54%{opacity:1;}55%,100%{opacity:0;}}
+.blink{animation:blink 1s steps(1) infinite;}
+
+/* ── SCREENS ── */
+.screen{display:none;min-height:100vh;width:100%;flex-direction:column;}
+.screen.active{display:flex;}
+
+/* ══════════════════════════════════════════════
+   LANDING
+══════════════════════════════════════════════ */
+#screen-landing{background:var(--void);}
+
+.masthead{
+  border-bottom:1px solid var(--line);
+  background:radial-gradient(120% 140% at 100% 0%, rgba(255,0,74,0.10), transparent 55%), var(--ink);
+  position:relative;overflow:hidden;
+}
+.stripe-top{height:10px;}
+
+.mast-inner{padding:46px 44px 40px;position:relative;}
+.mast-kicker{
+  font-family:var(--mono);font-size:11px;letter-spacing:0.32em;text-transform:uppercase;color:var(--mut);
+}
+.mast-kicker b{color:var(--red);font-weight:700;}
+
+.mast-title{
+  font-family:var(--euro);font-weight:700;
+  font-size:clamp(44px,9vw,118px);
+  line-height:0.86;letter-spacing:-0.01em;text-transform:uppercase;margin:22px 0 0;
+}
+.mast-title .out{color:transparent;-webkit-text-stroke:2px #fff;}
+.mast-title .rd{color:var(--red);}
+
+.mast-sub{margin-top:26px;max-width:600px;font-size:15px;color:#c9c9c9;font-weight:400;line-height:1.6;}
+.mast-sub b{color:#fff;font-weight:600;}
+
+.mast-logo{position:absolute;top:30px;right:40px;text-align:right;line-height:1.05;}
+.lg-just{font-family:var(--euro);font-weight:700;font-size:15px;letter-spacing:0.16em;color:#fff;display:block;}
+.lg-con{font-family:var(--euro);font-weight:700;font-size:8.5px;letter-spacing:0.34em;color:var(--red);display:block;}
+
+/* starburst */
+.mast-burst{position:absolute;right:46px;bottom:30px;width:118px;height:118px;z-index:3;}
+.burst-host{display:inline-block;position:relative;line-height:0;}
+.burst{position:relative;display:block;width:100%;height:100%;}
+.burst svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;}
+.burst-txt{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;
+  font-family:var(--euro);font-weight:700;text-transform:uppercase;line-height:0.94;
+}
+.burst-txt .b-big{font-size:1em;}
+.burst-txt .b-sm{font-family:var(--mono);font-weight:700;font-size:.42em;letter-spacing:0.1em;margin-top:.18em;}
+
+/* halftone */
+.halftone{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(255,0,74,.55) 1px, transparent 1.5px);
+  background-size:9px 9px;
+  -webkit-mask-image:radial-gradient(120% 130% at 100% 100%, #000 0%, transparent 52%);
+  mask-image:radial-gradient(120% 130% at 100% 100%, #000 0%, transparent 52%);
+  opacity:.5;
+}
+
+/* intro meta strip */
+.intro-meta{display:flex;gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--ink);}
+.intro-meta div{flex:1;padding:18px 0 18px 36px;border-right:1px solid var(--line);}
+.intro-meta div:last-child{border-right:none;}
+.im-n{font-family:var(--euro);font-weight:700;font-size:28px;color:var(--red);}
+.im-l{font-family:var(--mono);font-size:9px;letter-spacing:0.18em;color:var(--mut);text-transform:uppercase;margin-top:4px;}
+
+/* hit counter */
+.hitc{display:inline-flex;align-items:center;gap:9px;}
+.hitc-lbl{font-family:var(--mono);font-size:9px;letter-spacing:0.16em;color:var(--mut);text-transform:uppercase;}
+.hitc-digits{display:inline-flex;gap:3px;}
+.hitc-digits b{
+  font-family:var(--mono);font-weight:700;font-size:15px;color:#FF004A;
+  background:#0a0a0a;border:1px solid #2a2a2a;padding:3px 5px;min-width:17px;text-align:center;
+  text-shadow:0 0 7px rgba(255,0,74,.7);
+}
+
+/* landing CTA */
+.landing-cta{padding:44px 44px 60px;display:flex;align-items:center;gap:24px;flex-wrap:wrap;}
+.landing-copy{font-family:var(--mono);font-size:11px;letter-spacing:0.16em;color:var(--mut);text-transform:uppercase;max-width:380px;line-height:1.7;}
+.landing-copy .rd{color:var(--red);}
+
+/* stars */
+.stars{font-size:14px;letter-spacing:1px;line-height:1;}
+.stars .on{color:var(--red);}
+.stars .off{color:#39393b;}
+.rate-line{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:10px;letter-spacing:0.12em;color:var(--mut);text-transform:uppercase;}
+.rate-line b{color:#fff;}
+.rating-strip{padding:14px 44px;border-top:1px solid var(--line);display:flex;align-items:center;gap:24px;}
+
+/* ══════════════════════════════════════════════
+   BUTTONS
+══════════════════════════════════════════════ */
+.btn{
+  border:none;cursor:pointer;font-family:var(--euro);font-weight:700;
+  text-transform:uppercase;letter-spacing:0.06em;font-size:15px;
+  padding:17px 34px;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  transition:opacity .15s, background .15s, color .15s;
+}
+.btn-red{background:var(--red);color:#fff;}
+.btn-red:hover{background:#ff2a66;}
+.btn-red:disabled{background:var(--g2);color:var(--mut2);cursor:not-allowed;}
+.btn-ghost{background:transparent;color:#fff;border:1.5px solid var(--g3);}
+.btn-ghost:hover{border-color:#fff;}
+.btn-full{width:100%;}
+/* gel gloss — 2000s nod */
+.btn-gel{
+  background-image:linear-gradient(to bottom,rgba(255,255,255,.34) 0%,rgba(255,255,255,.10) 44%,rgba(255,255,255,0) 47%,rgba(0,0,0,.14) 100%);
+}
+.btn-gel:hover{background-image:linear-gradient(to bottom,rgba(255,255,255,.42) 0%,rgba(255,255,255,.12) 44%,rgba(255,255,255,0) 47%,rgba(0,0,0,.10) 100%);}
+
+/* ══════════════════════════════════════════════
+   QUIZ SCREEN
+══════════════════════════════════════════════ */
+#screen-quiz{background:var(--void);}
+
+.quiz-chrome{
+  padding:0 24px;display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--line);background:var(--ink);height:52px;flex:0 0 auto;
+  position:sticky;top:0;z-index:50;
+}
+.qc-logo{font-family:var(--euro);font-weight:700;font-size:11px;letter-spacing:0.14em;}
+.qc-logo .rd{color:var(--red);}
+.qc-count{font-family:var(--mono);font-size:11px;letter-spacing:0.18em;color:var(--mut);}
+.qc-count b{color:#fff;}
+
+.pbar{height:5px;background:#161616;flex:0 0 auto;position:relative;overflow:hidden;}
+.pbar-fill{position:absolute;left:0;top:0;bottom:0;background:var(--red);transition:width .45s cubic-bezier(.6,0,.2,1);}
+.pbar-fill::after{content:"";position:absolute;right:0;top:0;bottom:0;width:2px;background:#fff;opacity:.8;}
+
+.quiz-body{
+  flex:1;max-width:760px;margin:0 auto;width:100%;
+  padding:40px 28px 60px;
+}
+
+.qghost{
+  font-family:var(--euro);font-weight:700;font-size:clamp(80px,15vw,160px);line-height:0.7;
+  color:transparent;-webkit-text-stroke:1.5px #1f1f1f;letter-spacing:-0.02em;
+  margin-bottom:-12px;pointer-events:none;user-select:none;
+}
+.qtag{
+  font-family:var(--mono);font-size:10px;letter-spacing:0.24em;text-transform:uppercase;
+  color:var(--red);margin-bottom:12px;
+}
+.qtext{
+  font-family:var(--euro);font-weight:700;font-size:clamp(22px,4vw,36px);line-height:1.08;
+  text-transform:uppercase;letter-spacing:-0.005em;
+}
+
+.answers{margin-top:32px;display:flex;flex-direction:column;gap:10px;}
+
+.opt{
+  display:flex;align-items:stretch;gap:0;
+  background:var(--g1);border:1.5px solid var(--g3);
+  cursor:pointer;position:relative;
+  transition:transform .12s ease, border-color .12s ease, background .12s ease;
+  user-select:none;
+}
+.opt-badge{
+  flex:0 0 auto;width:48px;display:flex;align-items:center;justify-content:center;
+  font-family:var(--euro);font-weight:700;font-size:18px;color:var(--mut);
+  border-right:1.5px solid var(--g3);transition:inherit;
+}
+.opt-txt{
+  flex:1;padding:15px 16px;font-size:13.5px;font-weight:500;color:#d6d6d6;
+  line-height:1.4;display:flex;align-items:center;
+}
+.opt:hover{border-color:var(--red);transform:translateX(5px);background:var(--g2);}
+.opt:hover .opt-badge{color:var(--red);border-color:var(--red);}
+.opt.is-sel{background:var(--red);border-color:var(--red);transform:translateX(5px);}
+.opt.is-sel .opt-badge{color:var(--red);background:#fff;border-color:#fff;}
+.opt.is-sel .opt-txt{color:#fff;font-weight:600;}
+.opt.is-sel::after{
+  content:"✓";position:absolute;right:14px;top:50%;transform:translateY(-50%);
+  font-size:16px;color:#fff;font-weight:700;
+}
+
+/* question transition */
+.q-block{animation:q-in .35s cubic-bezier(.16,1,.3,1) forwards;}
+.q-block.out{animation:q-out .25s ease forwards;}
+@keyframes q-in{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+@keyframes q-out{from{opacity:1;transform:translateY(0);}to{opacity:0;transform:translateY(-20px);}}
+
+.quiz-next{padding:0 28px 40px;max-width:760px;margin:0 auto;width:100%;}
+.btn-next{opacity:0;pointer-events:none;transition:opacity .25s;}
+.btn-next.vis{opacity:1;pointer-events:all;}
+
+/* ══════════════════════════════════════════════
+   CALCULATING SCREEN
+══════════════════════════════════════════════ */
+#screen-calculating{
+  background:var(--void);align-items:center;justify-content:center;text-align:center;padding:40px;
+}
+.calc-wrap{}
+.load-pct{
+  font-family:var(--euro);font-weight:700;font-size:clamp(80px,18vw,160px);
+  line-height:1;letter-spacing:-0.02em;
+}
+.load-pct .pc{color:var(--red);}
+.load-h{font-family:var(--euro);font-weight:700;font-size:20px;text-transform:uppercase;letter-spacing:0.04em;margin-top:8px;}
+.load-h .dots::after{content:"";animation:dots 1.2s steps(4,end) infinite;}
+@keyframes dots{0%{content:"";}25%{content:".";}50%{content:"..";}75%{content:"...";}100%{content:"";}}
+.load-bar{width:280px;height:14px;border:1.5px solid var(--g3);margin:30px auto 0;padding:2px;}
+.load-bar-fill{height:100%;width:0%;background:var(--red);transition:width .3s linear;}
+.load-status{
+  font-family:var(--mono);font-size:11px;color:var(--mut);letter-spacing:0.1em;
+  margin-top:22px;height:32px;text-transform:uppercase;line-height:1.4;max-width:280px;margin-left:auto;margin-right:auto;
+}
+
+/* ══════════════════════════════════════════════
+   RESULT SCREEN
+══════════════════════════════════════════════ */
+#screen-result{background:var(--void);}
+
+/* result hero */
+.res-hero{
+  border-bottom:1px solid var(--line);
+  background:radial-gradient(120% 140% at 100% 0%, rgba(255,0,74,0.12), transparent 55%), var(--ink);
+  position:relative;overflow:hidden;
+}
+.res-hero .stripe-top{height:10px;}
+.res-hero-inner{padding:46px 44px 44px;position:relative;}
+.res-eyebrow{
+  font-family:var(--mono);font-size:11px;letter-spacing:0.3em;text-transform:uppercase;color:var(--red);
+  margin-bottom:16px;
+}
+.res-name{
+  font-family:var(--euro);font-weight:700;
+  font-size:clamp(40px,8vw,110px);line-height:0.84;
+  text-transform:uppercase;letter-spacing:-0.02em;
+}
+.res-name .out{color:transparent;-webkit-text-stroke:2px #fff;}
+.res-tagline{
+  font-family:var(--euro);font-weight:700;font-size:clamp(14px,2vw,20px);
+  letter-spacing:0.02em;color:#fff;margin-top:20px;text-transform:uppercase;
+}
+.res-hero .halftone{}
+
+/* result body */
+.res-body{max-width:900px;margin:0 auto;width:100%;padding:48px 44px 0;}
+.res-blurb{font-size:16px;line-height:1.8;color:#c4c4c4;margin-bottom:36px;}
+.res-blurb b{color:#fff;}
+
+/* trait bars */
+.res-traits{margin-bottom:40px;display:flex;flex-direction:column;gap:14px;}
+.trait{display:flex;align-items:center;gap:16px;}
+.trait-l{font-family:var(--mono);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#cfcfcf;width:200px;flex:0 0 auto;}
+.trait-track{flex:1;height:9px;background:#171717;position:relative;}
+.trait-fill{position:absolute;left:0;top:0;bottom:0;background:var(--red);}
+.trait-v{font-family:var(--euro);font-weight:700;font-size:14px;color:#fff;width:46px;text-align:right;flex:0 0 auto;}
+
+/* lead capture */
+.lead-section{
+  border:1px solid var(--line);background:var(--ink);
+  padding:36px 40px;margin-bottom:40px;
+}
+.lead-title{font-family:var(--euro);font-weight:700;font-size:22px;text-transform:uppercase;letter-spacing:0.02em;margin-bottom:8px;}
+.lead-sub{font-size:13.5px;color:#9a9a9a;margin-bottom:26px;line-height:1.6;}
+
+.lead-form{display:flex;flex-direction:column;gap:10px;}
+.lead-input, .lead-select{
+  width:100%;padding:15px 16px;
+  background:var(--g2);border:1.5px solid var(--g3);color:#fff;
+  font-family:var(--mont);font-size:13.5px;outline:none;
+  transition:border-color .15s;appearance:none;
+}
+.lead-input:focus, .lead-select:focus{border-color:var(--red);}
+.lead-input::placeholder{color:var(--mut);}
+.lead-select option{background:var(--g2);}
+.lead-select{cursor:pointer;}
+.lead-form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.lead-consent{font-size:11.5px;color:var(--mut2);line-height:1.6;margin-top:4px;}
+.lead-consent a{color:var(--mut);}
+
+.lead-success{display:none;text-align:center;padding:24px 0;}
+.lead-success-stamp{
+  width:72px;height:72px;border:2px solid var(--red);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;margin:0 auto 16px;
+  font-size:24px;color:var(--red);
+}
+.lead-success-title{font-family:var(--euro);font-weight:700;font-size:18px;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:8px;}
+.lead-success-sub{font-size:13px;color:var(--mut);line-height:1.6;max-width:400px;margin:0 auto;}
+
+/* share row */
+.share-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:40px;padding-bottom:40px;border-bottom:1px solid var(--line);}
+.share-label{
+  width:100%;font-family:var(--mono);font-size:10px;color:var(--mut2);
+  letter-spacing:0.18em;text-transform:uppercase;margin-bottom:4px;
+}
+
+/* result card */
+.card-section{padding:0 0 60px;}
+.card-label{
+  font-family:var(--mono);font-size:10px;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--mut2);margin-bottom:20px;padding:0 44px;
+}
+
+/* 800x800 card */
+.card-stage{background:repeating-linear-gradient(45deg,#0c0c0c 0 9px,#0a0a0a 9px 18px);padding:26px;display:inline-block;margin:0 44px;}
+.card800{
+  width:800px;height:800px;background:#000;position:relative;overflow:hidden;color:#fff;
+}
+.card800 .c-haz{height:16px;}
+.c-pad{padding:36px 44px;height:calc(100% - 16px);display:flex;flex-direction:column;}
+.c-top{display:flex;justify-content:space-between;align-items:flex-start;}
+.c-logo{font-family:var(--euro);font-weight:700;font-size:16px;letter-spacing:0.14em;line-height:1.2;}
+.c-logo .rd{color:var(--red);}
+.c-match{text-align:right;}
+.c-match .mn{font-family:var(--euro);font-weight:700;font-size:48px;line-height:0.8;color:var(--red);letter-spacing:-0.02em;}
+.c-match .ml{font-family:var(--mono);font-size:10px;letter-spacing:0.18em;color:var(--mut);text-transform:uppercase;margin-top:6px;}
+.c-eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:var(--red);margin-top:32px;}
+.c-name{font-family:var(--euro);font-weight:700;font-size:clamp(48px,9vw,88px);line-height:0.82;text-transform:uppercase;letter-spacing:-0.02em;margin-top:12px;}
+.c-name .out{color:transparent;-webkit-text-stroke:2px #fff;}
+.c-tag{font-family:var(--euro);font-weight:700;font-size:16px;letter-spacing:0.02em;color:#fff;margin-top:16px;text-transform:uppercase;}
+.c-blurb{font-size:14.5px;line-height:1.6;color:#c4c4c4;margin-top:12px;max-width:520px;}
+.c-traits-card{margin-top:auto;display:flex;flex-direction:column;gap:11px;padding-top:24px;}
+.c-foot{
+  margin-top:20px;border-top:1px solid #232323;padding-top:14px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.c-foot-l{font-family:var(--mono);font-size:10px;letter-spacing:0.16em;color:var(--mut);text-transform:uppercase;}
+.c-foot-r{font-family:var(--mono);font-size:10px;letter-spacing:0.16em;color:#fff;text-transform:uppercase;}
+.c-stamp{
+  position:absolute;right:44px;bottom:90px;width:118px;height:118px;border:2px solid var(--red);
+  border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  transform:rotate(-12deg);text-align:center;
+}
+.c-stamp .s1{font-family:var(--euro);font-weight:700;font-size:10px;letter-spacing:0.16em;color:var(--red);}
+.c-stamp .s2{font-family:var(--euro);font-weight:700;font-size:28px;color:#fff;line-height:0.9;margin:3px 0;}
+.c-stamp .s3{font-family:var(--mono);font-size:8px;letter-spacing:0.14em;color:var(--mut);}
+
+.card-dims{font-family:var(--mono);font-size:11px;color:var(--mut2);letter-spacing:0.16em;text-transform:uppercase;text-align:center;margin-top:14px;padding:0 44px;}
+.card-actions{padding:20px 44px 0;display:flex;gap:10px;flex-wrap:wrap;}
+
+/* footer */
+.site-footer{
+  border-top:1px solid var(--line);padding:24px 44px;
+  font-family:var(--mono);font-size:11px;color:var(--mut2);letter-spacing:0.14em;text-transform:uppercase;
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+}
+.site-footer a{color:var(--mut);}
+
+/* ── CANVAS (hidden, used for download) ── */
+#result-canvas{display:none;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:700px){
+  .mast-inner{padding:36px 22px 30px;}
+  .mast-logo{position:static;margin-bottom:16px;}
+  .mast-burst{display:none;}
+  .res-hero-inner{padding:36px 22px 36px;}
+  .res-body{padding:36px 22px 0;}
+  .lead-section{padding:26px 22px;}
+  .lead-form-row{grid-template-columns:1fr;}
+  .card-stage{margin:0 22px;overflow-x:auto;}
+  .card800{width:340px;height:340px;}
+  .c-pad{padding:16px 18px;}
+  .c-name{font-size:32px;}
+  .c-stamp{display:none;}
+  .card-actions{padding:20px 22px 0;}
+  .card-label{padding:0 22px;}
+  .card-dims{padding:0 22px;}
+  .share-row{padding:0 0 36px;}
+  .site-footer{padding:22px;}
+  .landing-cta{padding:30px 22px 40px;}
+  .intro-meta div{padding-left:22px;}
+  .rating-strip{padding:14px 22px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ LANDING ══════════════════════════════════════════ -->
+<section id="screen-landing" class="screen active">
+
+  <div class="masthead">
+    <div class="stripe-top hazard"></div>
+    <div class="halftone"></div>
+    <div class="mast-inner">
+      <div class="mast-logo">
+        <img src="JC_wording_red.png" alt="Just Construction" style="height:44px;mix-blend-mode:screen;display:block;">
+      </div>
+      <p class="mast-kicker"><b>Just Construction</b> &nbsp;·&nbsp; 2026 Edition</p>
+      <h1 class="mast-title">
+        THE<br><span class="rd">BUILD</span><br><span class="out">TYPE</span>
+      </h1>
+      <p class="mast-sub">Seven types of builder. One is you. Ten questions to find out which — and why it might explain everything about your last Monday morning.</p>
+      <div class="mast-burst burst-host" style="width:160px;height:160px;position:absolute;right:40px;bottom:24px;">
+        <div class="burst">
+          <svg viewBox="0 0 100 100"><polygon points="50,2 61,35 96,35 68,57 79,91 50,70 21,91 32,57 4,35 39,35" fill="var(--red)" stroke="none"/></svg>
+          <div class="burst-txt" style="font-size:22px;">
+            <span class="b-big" style="color:#fff;font-weight:700;">FREE</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  <div class="marquee">
+    <div class="marquee-track">
+      <span class="rd">★</span><span>Which one are you?</span>
+      <span class="rd">·</span><span>The Pressure Merchant</span>
+      <span class="rd">·</span><span>The Urban Machine</span>
+      <span class="rd">·</span><span>The Systems Thinker</span>
+      <span class="rd">·</span><span>The Open Road Builder</span>
+      <span class="rd">·</span><span>The Methodical One</span>
+      <span class="rd">·</span><span>The Unfinished Article</span>
+      <span class="rd">·</span><span>The Quiet Quitter</span>
+      <span class="rd">★</span><span>Which one are you?</span>
+      <span class="rd">·</span><span>The Pressure Merchant</span>
+      <span class="rd">·</span><span>The Urban Machine</span>
+      <span class="rd">·</span><span>The Systems Thinker</span>
+      <span class="rd">·</span><span>The Open Road Builder</span>
+      <span class="rd">·</span><span>The Methodical One</span>
+      <span class="rd">·</span><span>The Unfinished Article</span>
+      <span class="rd">·</span><span>The Quiet Quitter</span>
+    </div>
+  </div>
+
+  <div class="intro-meta">
+    <div><div class="im-n">10</div><div class="im-l">Questions</div></div>
+    <div><div class="im-n">2</div><div class="im-l">Minutes</div></div>
+    <div><div class="im-n">7</div><div class="im-l">Types</div></div>
+    <div style="display:flex;align-items:center;padding-right:36px;">
+      <div>
+        <div class="hitc">
+          <span class="hitc-lbl">Profiles filed</span>
+          <div class="hitc-digits">
+            <b>4</b><b>7</b><b>3</b><b>8</b>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rating-strip">
+    <div class="rate-line">
+      <div class="stars"><span class="on">★★★★★</span></div>
+      <span><b>4.9</b> / 5 &nbsp;·&nbsp; "Uncomfortably accurate."</span>
+    </div>
+    <span class="blink" style="font-family:var(--mono);font-size:11px;color:var(--red);letter-spacing:0.14em;text-transform:uppercase;margin-left:auto;">● LIVE</span>
+  </div>
+
+  <div class="landing-cta">
+    <button class="btn btn-red btn-gel" onclick="startQuiz()" style="font-size:17px;padding:20px 48px;">
+      Find out who you are &#8594;
+    </button>
+    <p class="landing-copy">
+      No sign-up. No pitch.<br>
+      Just <span class="rd">10 questions</span> and one result you won't argue with.
+    </p>
+  </div>
+
+  <div class="site-footer"><span>#TheBuildType &nbsp;·&nbsp; Just Construction 2026</span><span>US Construction &nbsp;·&nbsp; <a href="#" onclick="showPrivacy();return false;">Privacy</a></span></div>
+
+</section>
+
+<!-- ══ QUIZ ══════════════════════════════════════════════ -->
+<section id="screen-quiz" class="screen">
+  <div class="quiz-chrome">
+    <span class="qc-logo">THE <span class="rd">BUILD</span> TYPE</span>
+    <span class="qc-count" id="qc-count"><b>1</b> / 10</span>
+  </div>
+  <div class="pbar"><div class="pbar-fill" id="pbar-fill"></div></div>
+  <div class="quiz-body" id="quiz-body"></div>
+  <div class="quiz-next">
+    <button class="btn btn-red btn-gel btn-full btn-next" id="btn-next" onclick="nextQ()">Next question →</button>
+  </div>
+</section>
+
+<!-- ══ CALCULATING ════════════════════════════════════════ -->
+<section id="screen-calculating" class="screen">
+  <div class="calc-wrap">
+    <div class="load-pct"><span id="calc-pct">0</span><span class="pc">%</span></div>
+    <div class="load-h">Working you out<span class="dots"></span></div>
+    <div class="load-bar"><div class="load-bar-fill" id="calc-bar"></div></div>
+    <div class="load-status" id="calc-status">Cross-referencing 10 data points</div>
+  </div>
+</section>
+
+<!-- ══ RESULT ══════════════════════════════════════════════ -->
+<section id="screen-result" class="screen">
+  <div class="res-hero">
+    <div class="stripe-top hazard"></div>
+    <div class="halftone"></div>
+    <div class="res-hero-inner">
+      <p class="res-eyebrow">Yep. You're</p>
+      <h2 class="res-name" id="res-name">--</h2>
+      <p class="res-tagline" id="res-tagline">--</p>
+    </div>
+  </div>
+
+  <div class="marquee" id="res-marquee">
+    <div class="marquee-track" id="res-marquee-track"></div>
+  </div>
+
+  <div class="res-body">
+    <p class="res-blurb" id="res-blurb">--</p>
+
+    <div class="res-traits" id="res-traits"></div>
+
+    <!-- Lead capture -->
+    <div class="lead-section">
+      <h3 class="lead-title">Want the full read?</h3>
+      <p class="lead-sub">Drop your details. We'll send the full profile breakdown. And if something comes up that actually fits — you'll hear about it first. That's it.</p>
+      <form class="lead-form" id="lead-form" action="https://formspree.io/f/mvznyqna" method="POST">
+        <input type="hidden" name="_subject" id="form-subject" value="Build Type Submission">
+        <input type="hidden" name="result_type" id="form-result-type" value="">
+        <input type="hidden" name="scores" id="form-scores" value="">
+        <input class="lead-input" type="text" name="name" placeholder="Full name" required>
+        <input class="lead-input" type="email" name="email" placeholder="Email address" required>
+        <select class="lead-select" name="years_experience" required>
+          <option value="" disabled selected>Years in construction</option>
+          <option>0–2 years</option>
+          <option>3–5 years</option>
+          <option>6–10 years</option>
+          <option>10+ years</option>
+        </select>
+        <select class="lead-select" name="us_location" required>
+          <option value="" disabled selected>Where are you based?</option>
+          <option>Texas</option>
+          <option>Southeast US</option>
+          <option>Southwest US</option>
+          <option>Northeast US</option>
+          <option>Midwest US</option>
+          <option>West Coast US</option>
+          <option>Open to relocation</option>
+        </select>
+        <p class="lead-consent">Just Construction might drop you a message. Not a pitch — a conversation. You can unsubscribe any time. <a href="#" onclick="showPrivacy();return false;">Privacy</a>.</p>
+        <button type="submit" class="btn btn-red btn-gel btn-full" style="margin-top:6px;">Yes, send it →</button>
+      </form>
+      <div class="lead-success" id="lead-success">
+        <div class="lead-success-stamp">✓</div>
+        <p class="lead-success-title">Done.</p>
+        <p class="lead-success-sub">Someone from JC will reach out when it makes sense. Not before. Not with a template. An actual conversation.</p>
+      </div>
+    </div>
+
+    <!-- Share -->
+    <div class="share-row">
+      <p class="share-label">Reckon your mates will agree?</p>
+      <button class="btn btn-ghost" onclick="shareLinkedIn()">Post it →</button>
+      <button class="btn btn-ghost" id="copy-btn" onclick="copyLink()">Copy link</button>
+      <button class="btn btn-ghost" onclick="retake()">Do it again</button>
+    </div>
+  </div>
+
+  <!-- Downloadable card -->
+  <div class="card-section">
+    <p class="card-label">Your card. Claim it.</p>
+    <div class="card-stage">
+      <div class="card800" id="card800">
+        <div class="c-haz hazard"></div>
+        <div class="c-pad">
+          <div class="c-top">
+            <div class="c-logo"><img src="JC_wording_red.png" alt="Just Construction" style="height:36px;mix-blend-mode:screen;display:block;"></div>
+            <div class="c-match">
+              <div class="mn" id="c-match-pct">96<span style="font-size:.5em;color:var(--mut);">%</span></div>
+              <div class="ml">Match score</div>
+            </div>
+          </div>
+          <div class="c-eyebrow">Build type confirmed</div>
+          <div class="c-name" id="c-name">--</div>
+          <div class="c-tag" id="c-tag">--</div>
+          <div class="c-blurb" id="c-blurb">--</div>
+          <div class="c-traits-card" id="c-traits-card"></div>
+          <div class="c-foot">
+            <div class="c-foot-l">just-constructionrec.com</div>
+            <div class="c-foot-r">#TheBuildType</div>
+          </div>
+        </div>
+        <div class="c-stamp">
+          <div class="s1">BUILD</div>
+          <div class="s2" id="c-stamp-type">PRO</div>
+          <div class="s3">Confirmed</div>
+        </div>
+      </div>
+    </div>
+    <p class="card-dims">800 × 800 · PNG · built for LinkedIn</p>
+    <div class="card-actions">
+      <button class="btn btn-red btn-gel" onclick="downloadCard()">Download it</button>
+      <button class="btn btn-ghost" onclick="retake()">Disagree? Try again</button>
+    </div>
+  </div>
+
+  <div class="site-footer"><span>#TheBuildType &nbsp;·&nbsp; Just Construction 2026</span><span>US Construction &nbsp;·&nbsp; <a href="#" onclick="showPrivacy();return false;">Privacy</a></span></div>
+</section>
+
+<canvas id="result-canvas" width="800" height="800"></canvas>
+
+<script>
+/* ── QUESTIONS ──────────────────────────────────────────── */
+const QUESTIONS = [
+  {id:1,text:"You're walking onto a new project. What gets you excited first?",answers:[
+    {l:"A",t:"The complexity. Give me the drawings, programme, and coordination headaches.",s:{T1:3,T3:2}},
+    {l:"B",t:"The scale. I want a major build with serious moving parts.",s:{T2:3,T4:1,T6:1}},
+    {l:"C",t:"The team. A strong crew makes or breaks the job.",s:{T2:1,T6:3}},
+    {l:"D",t:"The location. I like projects that get me out of the same old routine.",s:{T4:3}},
+    {l:"E",t:"The finish. I love seeing the detail come together.",s:{T3:2,T5:3}},
+  ]},
+  {id:2,text:"Pick your ideal project backdrop.",answers:[
+    {l:"A",t:"Glass towers, city centre, 40 floors of coordination.",s:{T1:2,T2:3}},
+    {l:"B",t:"Greenfield site, wide open, building something from nothing.",s:{T4:3}},
+    {l:"C",t:"Somewhere no one else has figured out how to build yet.",s:{T1:3,T5:1}},
+    {l:"D",t:"A massive campus rollout — same thing, done perfectly, again and again.",s:{T1:3,T5:1}},
+    {l:"E",t:"Wherever the rate is best. Honestly.",s:{T4:1,T7:2}},
+  ]},
+  {id:3,text:"It's day two on a job and something's already gone wrong. What do you do?",answers:[
+    {l:"A",t:"Get the programme open, find where it bleeds and patch it.",s:{T1:2,T2:1,T3:2}},
+    {l:"B",t:"Get on site and sort it out. You can't plan around everything.",s:{T2:1,T4:3}},
+    {l:"C",t:"Brief the team, allocate it, and monitor. That's what they're there for.",s:{T2:2,T6:3}},
+    {l:"D",t:"Call the client. Transparency early saves headaches later.",s:{T1:1,T2:2,T5:1}},
+    {l:"E",t:"Quietly fix it and make sure it doesn't happen again.",s:{T1:1,T3:2,T5:3}},
+  ]},
+  {id:4,text:"Where are you in your career right now?",answers:[
+    {l:"A",t:"Still finding my feet — learning more than I'm earning.",s:{T6:2,T7:1}},
+    {l:"B",t:"Comfortable but not challenged. There's more in me than this.",s:{T6:2,T7:3}},
+    {l:"C",t:"Delivering well and starting to run things.",s:{T1:1,T2:2,T3:1,T6:1}},
+    {l:"D",t:"I'm the person they call when it goes wrong.",s:{T1:3,T2:1,T3:2,T5:2}},
+    {l:"E",t:"I've done it. Now I want something different.",s:{T4:1,T6:3,T7:2}},
+  ]},
+  {id:5,text:"What does your ideal working week look like?",answers:[
+    {l:"A",t:"Deep in a complex programme, solving things no one else can.",s:{T1:3,T3:2,T5:1}},
+    {l:"B",t:"On the ground, moving between sites, hands on the work.",s:{T2:1,T4:3}},
+    {l:"C",t:"Client meetings, team calls, making decisions.",s:{T2:3,T6:2}},
+    {l:"D",t:"Short, high-value contracts. In, deliver, out.",s:{T4:2,T7:3}},
+    {l:"E",t:"Consistent, planned, with a team I know and trust.",s:{T3:2,T5:3}},
+  ]},
+  {id:6,text:"Which of these sounds most like your world?",answers:[
+    {l:"A",t:"Chillers, UPS systems, generator sets, raised floors.",s:{T1:3}},
+    {l:"B",t:"Drainage, earthworks, groundworks, civils packages.",s:{T4:3}},
+    {l:"C",t:"Frames, envelopes, fit-out, handover.",s:{T2:3,T6:1}},
+    {l:"D",t:"Wiring, pipework, controls, commissioning.",s:{T1:1,T3:3}},
+    {l:"E",t:"Panels, detection systems, sprinkler heads, access control.",s:{T3:1,T5:3}},
+    {l:"F",t:"Boards, studs, ceilings, glazing, roofing.",s:{T4:1,T5:2}},
+  ]},
+  {id:7,text:"Be honest. How is Monday morning?",answers:[
+    {l:"A",t:"Fine. I like what I do and where I am.",s:{T1:1,T2:1,T3:1,T4:1,T5:2}},
+    {l:"B",t:"A bit flat. Nothing's wrong but nothing's right either.",s:{T6:2,T7:2}},
+    {l:"C",t:"I'm already thinking about the role I should be in.",s:{T2:1,T6:2,T7:2}},
+    {l:"D",t:"Depends what's on. I live project to project.",s:{T4:2,T7:1}},
+    {l:"E",t:"Dreading it. But I know what I want instead.",s:{T6:1,T7:3}},
+  ]},
+  {id:8,text:"You get a call on a Friday afternoon. Dream project, starts Monday. Where is it?",answers:[
+    {l:"A",t:"Texas. Because that's where the money is right now and everyone knows it.",s:{T1:2,T2:2,T3:1,T6:1,T7:1}},
+    {l:"B",t:"Somewhere I've never worked before. That's half the appeal.",s:{T1:1,T4:3,T6:1}},
+    {l:"C",t:"Doesn't matter as long as the rate covers the hotel.",s:{T4:2,T7:2}},
+    {l:"D",t:"Close enough to home that I'm back for the weekend. Every weekend.",s:{T2:1,T3:1,T5:2}},
+    {l:"E",t:"Anywhere in the Southwest or Southeast. That's where the builds are.",s:{T2:1,T4:2}},
+  ]},
+  {id:9,text:"How would your mates describe your relationship with work?",answers:[
+    {l:"A",t:"Loyal to a fault. Once I'm in somewhere good, I dig in.",s:{T2:1,T3:1,T5:2}},
+    {l:"B",t:"Always got one eye on what else is out there. Not disloyal — just switched on.",s:{T2:1,T6:2,T7:1}},
+    {l:"C",t:"Mercenary. Highest bidder, best project. No apology.",s:{T4:2,T7:3}},
+    {l:"D",t:"I care about the work more than the contract. Whatever gets me on the right job.",s:{T1:2,T2:1,T3:2,T5:1,T6:1}},
+  ]},
+  {id:10,text:"Last one. Be honest. What does winning look like for you?",answers:[
+    {l:"A",t:"Respect. I want to be the person they call when it's genuinely complicated.",s:{T1:4,T3:2,T5:3}},
+    {l:"B",t:"Freedom. A rate that means I never have to ask permission for anything.",s:{T4:4,T7:2}},
+    {l:"C",t:"Legacy. A project I can drive past in 20 years and say I built that.",s:{T2:3,T4:4}},
+    {l:"D",t:"Momentum. I'm not done growing yet and I need people around me who aren't either.",s:{T2:1,T6:4,T7:1}},
+    {l:"E",t:"Honestly? Just more. More money, bigger projects, better title. In that order.",s:{T6:1,T7:4}},
+  ]},
+];
+
+/* ── RESULTS ────────────────────────────────────────────── */
+const RESULTS = {
+  T1:{
+    name:"The Pressure\nMerchant",
+    nameCard:"The Pressure Merchant",
+    tagline:"I do my best work when the stakes are highest.",
+    blurb:"Hyperscale. Mission Critical. The kind of programmes where one wrong call costs a week. You don't find that stressful — you find it clarifying. You're at your best when the stakes are highest, the coordination is brutal, and everyone else has gone quiet. <b>The industry needs more of you.</b>",
+    traits:[["Calm under fire",90],["Coordination",95],["Detail obsessive",85],["Programme-led",88],["Mission Critical",92]],
+    stamp:"DC",marqueeColor:"T1",
+    suited:"Data centres, hyperscale, complex MEP, mission-critical programmes"
+  },
+  T2:{
+    name:"The Urban\nMachine",
+    nameCard:"The Urban Machine",
+    tagline:"Give me a tight site, a hard deadline, and I'm in my element.",
+    blurb:"You belong in the city. Tight logistics, multiple stakeholders, fast turnarounds — that's not a challenge for you, that's Tuesday. You communicate clearly, make calls quickly, and you know how to keep a project moving when everyone else is waiting for permission. <b>Urban GC was built for people like you.</b>",
+    traits:[["Fast decisions",92],["Stakeholder fluent",88],["City logistics",85],["Communicator",90],["High-rise ready",80]],
+    stamp:"GC",
+    suited:"Commercial build, high-rise, interiors, urban GC projects"
+  },
+  T3:{
+    name:"The Systems\nThinker",
+    nameCard:"The Systems Thinker",
+    tagline:"I see how everything connects. That's what makes me hard to replace.",
+    blurb:"Most people see wires and pipes. You see sequences, interdependencies, and the exact point where it all falls apart if someone gets the commissioning wrong. MEP isn't a trade to you — it's a logic problem. <b>And you're very good at logic problems.</b>",
+    traits:[["Technical depth",94],["Sequencing",92],["Commissioning",88],["Systems logic",95],["Hard to replace",85]],
+    stamp:"MEP",
+    suited:"Mechanical, electrical, building services, technical delivery"
+  },
+  T4:{
+    name:"The Open Road\nBuilder",
+    nameCard:"The Open Road Builder",
+    tagline:"The best projects are the ones nobody else wants to travel to.",
+    blurb:"You're not defined by a postcode. You go where the work is good, and you make it work wherever you land. Independent, practical, and not remotely interested in office politics — <b>you're the person regional infrastructure actually gets built by.</b>",
+    traits:[["Self-sufficient",92],["Adaptable",95],["Site-first",88],["Travel-ready",90],["Infrastructure",82]],
+    stamp:"RB",
+    suited:"Regional infrastructure, industrial, community builds, travel-based projects"
+  },
+  T5:{
+    name:"The Methodical\nOne",
+    nameCard:"The Methodical One",
+    tagline:"I don't cut corners. I planned this so I wouldn't have to.",
+    blurb:"Live environments. Phased programmes. Compliance-heavy projects that punish anyone who rushes. You thrive here because you don't rush. Patient, precise, and compliance-aware — <b>you're the professional hospitals and critical facilities rely on when they can't afford a mistake.</b>",
+    traits:[["Compliance-aware",95],["Phase-focused",92],["Patient",88],["Zero-defect",90],["Critical facilities",85]],
+    stamp:"PRO",
+    suited:"Hospitals, labs, live environments, specialist critical facilities"
+  },
+  T6:{
+    name:"The Unfinished\nArticle",
+    nameCard:"The Unfinished Article",
+    tagline:"I know I'm better than the projects I've been given.",
+    blurb:"High ceiling. Strong fundamentals. And a growing sense that the firm you're in isn't going to get you where you're capable of going. That's not a problem — that's just information. <b>You're not finished. You're just overdue a better platform.</b>",
+    traits:[["High ceiling",90],["Progression drive",95],["Ready to scale",88],["Underutilised",85],["Needs right firm",92]],
+    stamp:"UP",
+    suited:"Moving into a stronger GC, larger programmes, better structure"
+  },
+  T7:{
+    name:"The Quiet\nQuitter",
+    nameCard:"The Quiet Quitter",
+    tagline:"Still showing up. Still delivering. But not for much longer.",
+    blurb:"You're not actually a quiet quitter. You're just overdue a real conversation. Still showing up, still delivering — but the fire's lower than it used to be, and you know why. Underpaid, under-promoted, or just stuck somewhere that stopped growing before you did. <b>This isn't a judgment — it's a pattern we see constantly. And it's fixable.</b>",
+    traits:[["Underutilised",88],["Ready to move",92],["High performer",85],["Underpaid signals",90],["Overdue a chat",95]],
+    stamp:"NEXT",
+    suited:"A real career conversation. Sector-agnostic."
+  },
+};
+
+/* ── STATE ──────────────────────────────────────────────── */
+let currentQ=0, scores={T1:0,T2:0,T3:0,T4:0,T5:0,T6:0,T7:0}, selected=null, resultKey=null;
+
+/* ── NAV ────────────────────────────────────────────────── */
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('screen-'+id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function startQuiz(){
+  currentQ=0; scores={T1:0,T2:0,T3:0,T4:0,T5:0,T6:0,T7:0}; selected=null;
+  show('quiz'); renderQ();
+}
+function retake(){startQuiz();}
+
+/* ── RENDER QUESTION ────────────────────────────────────── */
+function renderQ(){
+  const q=QUESTIONS[currentQ], n=QUESTIONS.length;
+  selected=null;
+  document.getElementById('qc-count').innerHTML=`<b>${currentQ+1}</b> / ${n}`;
+  document.getElementById('pbar-fill').style.width=`${(currentQ/n)*100}%`;
+
+  const body=document.getElementById('quiz-body');
+  body.innerHTML=`
+    <div class="q-block">
+      <div class="qghost">0${q.id}</div>
+      <div class="qtag">Question ${q.id} of ${n}</div>
+      <h2 class="qtext">${q.text}</h2>
+      <div class="answers">
+        ${q.answers.map(a=>`
+          <button class="opt" data-l="${a.l}" onclick="pick(this,'${a.l}')">
+            <div class="opt-badge">${a.l}</div>
+            <div class="opt-txt">${a.t}</div>
+          </button>
+        `).join('')}
+      </div>
+    </div>`;
+
+  const btn=document.getElementById('btn-next');
+  btn.classList.remove('vis');
+  btn.textContent=currentQ<QUESTIONS.length-1?'Next →':'Show me →';
+}
+
+function pick(el,letter){
+  document.querySelectorAll('.opt').forEach(o=>o.classList.remove('is-sel'));
+  el.classList.add('is-sel'); selected=letter;
+  document.getElementById('btn-next').classList.add('vis');
+}
+
+function nextQ(){
+  if(!selected) return;
+  const q=QUESTIONS[currentQ];
+  const ans=q.answers.find(a=>a.l===selected);
+  if(ans) Object.entries(ans.s).forEach(([t,p])=>{ scores[t]=(scores[t]||0)+p; });
+
+  const block=document.querySelector('.q-block');
+  if(block){ block.classList.add('out'); }
+
+  setTimeout(()=>{
+    currentQ++;
+    if(currentQ>=QUESTIONS.length) calcResult();
+    else renderQ();
+  },280);
+}
+
+/* ── CALCULATING ────────────────────────────────────────── */
+const STATUSES=[
+  'Reading between the lines',
+  'Checking your Monday morning vibe',
+  'Cross-referencing with 4,738 others',
+  'Narrowing it down',
+  'Getting uncomfortably specific',
+];
+function calcResult(){
+  show('calculating');
+  let pct=0, si=0;
+  const pctEl=document.getElementById('calc-pct');
+  const barEl=document.getElementById('calc-bar');
+  const stEl=document.getElementById('calc-status');
+  const t=setInterval(()=>{
+    pct+=Math.floor(Math.random()*8)+3;
+    if(pct>=100){ pct=100; clearInterval(t); setTimeout(showResult,400); }
+    pctEl.textContent=pct;
+    barEl.style.width=pct+'%';
+    si=Math.floor(pct/20);
+    stEl.textContent=STATUSES[Math.min(si,STATUSES.length-1)];
+  },120);
+}
+
+/* ── RESULT ─────────────────────────────────────────────── */
+function showResult(){
+  resultKey=Object.entries(scores).sort((a,b)=>b[1]-a[1])[0][0];
+  const r=RESULTS[resultKey];
+  const pct=Math.min(99,Math.max(72, 70+scores[resultKey]*2));
+
+  // hero
+  document.getElementById('res-name').innerHTML=r.name.replace('\n','<br>');
+  document.getElementById('res-tagline').textContent='"'+r.tagline+'"';
+
+  // marquee
+  const mk=document.getElementById('res-marquee-track');
+  const txt=Array(14).fill(null).map((_,i)=>
+    `<span class="${i%2===0?'rd':''}">★</span><span>${r.nameCard}</span>`
+  ).join('');
+  mk.innerHTML=txt+txt;
+
+  // blurb
+  document.getElementById('res-blurb').innerHTML=r.blurb;
+
+  // traits
+  const tc=document.getElementById('res-traits');
+  tc.innerHTML=r.traits.map(([label,val])=>`
+    <div class="trait">
+      <div class="trait-l">${label}</div>
+      <div class="trait-track"><div class="trait-fill" style="width:${val}%"></div></div>
+      <div class="trait-v">${val}%</div>
+    </div>`).join('');
+
+  // form
+  document.getElementById('form-subject').value=`Build Type Submission: ${r.nameCard}`;
+  document.getElementById('form-result-type').value=`${resultKey} — ${r.nameCard}`;
+  document.getElementById('form-scores').value=JSON.stringify(scores);
+
+  // card
+  document.getElementById('c-name').innerHTML=r.name.replace('\n','<br>');
+  document.getElementById('c-tag').textContent='"'+r.tagline+'"';
+  document.getElementById('c-blurb').textContent=r.blurb.replace(/<[^>]+>/g,'');
+  document.getElementById('c-match-pct').innerHTML=`${pct}<span style="font-size:.5em;color:var(--mut);">%</span>`;
+  document.getElementById('c-stamp-type').textContent=r.stamp;
+  const cTraits=document.getElementById('c-traits-card');
+  cTraits.innerHTML=r.traits.slice(0,4).map(([label,val])=>`
+    <div class="trait">
+      <div class="trait-l">${label}</div>
+      <div class="trait-track"><div class="trait-fill" style="width:${val}%"></div></div>
+      <div class="trait-v">${val}%</div>
+    </div>`).join('');
+
+  show('result');
+  setupForm();
+}
+
+/* ── FORM ───────────────────────────────────────────────── */
+function setupForm(){
+  const form=document.getElementById('lead-form');
+  form.addEventListener('submit',async function(e){
+    e.preventDefault();
+    const btn=form.querySelector('[type=submit]');
+    btn.textContent='Sending...'; btn.disabled=true;
+    try{
+      const res=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});
+      if(res.ok){ form.style.display='none'; document.getElementById('lead-success').style.display='block'; }
+      else{ btn.textContent='Try again'; btn.disabled=false; }
+    }catch{ btn.textContent='Try again'; btn.disabled=false; }
+  },{once:true});
+}
+
+/* ── SHARE ──────────────────────────────────────────────── */
+function shareLinkedIn(){
+  const r=RESULTS[resultKey];
+  const txt=encodeURIComponent(`I just took The Build Type quiz by Just Construction and got: ${r.nameCard}\n\n"${r.tagline}"\n\nFind out yours:`);
+  const url=encodeURIComponent(window.location.href);
+  window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${url}&summary=${txt}`,'_blank');
+}
+function copyLink(){
+  navigator.clipboard.writeText(window.location.href).then(()=>{
+    const b=document.getElementById('copy-btn');
+    b.textContent='Copied!'; setTimeout(()=>b.textContent='Copy link',2000);
+  });
+}
+
+/* ── DOWNLOAD CARD ──────────────────────────────────────── */
+function downloadCard(){
+  const r=RESULTS[resultKey];
+  const pct=Math.min(99,Math.max(72,70+scores[resultKey]*2));
+  const canvas=document.getElementById('result-canvas');
+  const ctx=canvas.getContext('2d');
+  const W=800,H=800;
+  canvas.width=W; canvas.height=H;
+
+  // bg
+  ctx.fillStyle='#000'; ctx.fillRect(0,0,W,H);
+
+  // hazard stripe
+  for(let x=-H;x<W+H;x+=28){
+    ctx.fillStyle='#FF004A';
+    ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x+14,0); ctx.lineTo(x+14-H,H); ctx.lineTo(x-H,H); ctx.closePath(); ctx.fill();
+    ctx.fillStyle='#000';
+    ctx.beginPath(); ctx.moveTo(x+14,0); ctx.lineTo(x+28,0); ctx.lineTo(x+28-H,H); ctx.lineTo(x+14-H,H); ctx.closePath(); ctx.fill();
+  }
+  ctx.fillStyle='#000'; ctx.fillRect(0,16,W,H-16);
+
+  // logo
+  ctx.fillStyle='#fff'; ctx.font='bold 15px Arial Narrow, Arial';
+  ctx.letterSpacing='0.14em'; ctx.textAlign='left'; ctx.fillText('JUST',40,56);
+  ctx.fillStyle='#FF004A'; ctx.fillText('CONSTRUCTION',40,72);
+
+  // match pct
+  ctx.fillStyle='#FF004A'; ctx.font='bold 54px Arial';
+  ctx.textAlign='right'; ctx.fillText(`${pct}%`,760,58);
+  ctx.fillStyle='#8a8a8a'; ctx.font='10px Courier New';
+  ctx.letterSpacing='0.18em'; ctx.fillText('MATCH SCORE',760,76);
+
+  // eyebrow
+  ctx.fillStyle='#FF004A'; ctx.font='bold 12px Courier New';
+  ctx.letterSpacing='0.3em'; ctx.textAlign='left';
+  ctx.fillText('YOUR BUILD TYPE IS',40,120);
+
+  // name — large
+  ctx.fillStyle='#fff'; ctx.font='bold 84px Arial Narrow, Arial';
+  ctx.letterSpacing='-0.02em'; ctx.textAlign='left';
+  const lines=r.nameCard.toUpperCase().split(' ');
+  const mid=Math.ceil(lines.length/2);
+  ctx.fillText(lines.slice(0,mid).join(' '),40,210);
+  if(mid<lines.length) ctx.fillText(lines.slice(mid).join(' '),40,290);
+
+  // tagline
+  ctx.fillStyle='#fff'; ctx.font='bold 17px Arial Narrow, Arial';
+  ctx.letterSpacing='0.02em'; ctx.textAlign='left';
+  ctx.fillText(`"${r.tagline}"`,40, mid<lines.length ? 328 : 256);
+
+  // divider
+  ctx.strokeStyle='#2e2e2e'; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(40,390); ctx.lineTo(760,390); ctx.stroke();
+
+  // blurb
+  ctx.fillStyle='#c4c4c4'; ctx.font='14px Arial';
+  ctx.letterSpacing='0'; ctx.textAlign='left';
+  const blurbTxt=r.blurb.replace(/<[^>]+>/g,'');
+  wrapText(ctx,blurbTxt,40,420,580,22);
+
+  // traits
+  r.traits.slice(0,4).forEach(([label,val],i)=>{
+    const y=550+i*44;
+    ctx.fillStyle='#cfcfcf'; ctx.font='11px Courier New';
+    ctx.letterSpacing='0.12em'; ctx.textAlign='left';
+    ctx.fillText(label.toUpperCase(),40,y);
+    ctx.fillStyle='#171717'; ctx.fillRect(210,y-12,440,9);
+    ctx.fillStyle='#FF004A'; ctx.fillRect(210,y-12,440*(val/100),9);
+    ctx.fillStyle='#fff'; ctx.font='bold 13px Arial';
+    ctx.textAlign='right'; ctx.fillText(`${val}%`,760,y);
+  });
+
+  // stamp circle
+  ctx.save();
+  ctx.translate(680,160); ctx.rotate(-12*Math.PI/180);
+  ctx.strokeStyle='#FF004A'; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.arc(0,0,62,0,Math.PI*2); ctx.stroke();
+  ctx.fillStyle='#FF004A'; ctx.font='bold 10px Courier New';
+  ctx.letterSpacing='0.16em'; ctx.textAlign='center';
+  ctx.fillText('BUILD',0,-18);
+  ctx.fillStyle='#fff'; ctx.font='bold 30px Arial';
+  ctx.fillText(r.stamp,0,14);
+  ctx.fillStyle='#8a8a8a'; ctx.font='8px Courier New';
+  ctx.fillText('CERTIFIED',0,30);
+  ctx.restore();
+
+  // footer
+  ctx.strokeStyle='#232323'; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(40,740); ctx.lineTo(760,740); ctx.stroke();
+  ctx.fillStyle='#8a8a8a'; ctx.font='10px Courier New';
+  ctx.letterSpacing='0.16em'; ctx.textAlign='left';
+  ctx.fillText('JUST-CONSTRUCTIONREC.COM',40,762);
+  ctx.textAlign='right'; ctx.fillStyle='#fff';
+  ctx.fillText('#THEBUILDTYPE',760,762);
+
+  // download
+  const link=document.createElement('a');
+  link.download=`TheBuildType_${r.nameCard.replace(/\s+/g,'_')}.png`;
+  link.href=canvas.toDataURL('image/png'); link.click();
+}
+
+function wrapText(ctx,text,x,y,maxW,lh){
+  const words=text.split(' '); let line='';
+  words.forEach((w,i)=>{
+    const test=line+w+' ';
+    if(ctx.measureText(test).width>maxW&&i>0){ ctx.fillText(line.trim(),x,y); line=w+' '; y+=lh; }
+    else line=test;
+  });
+  ctx.fillText(line.trim(),x,y);
+}
+</script>
+
+<!-- Privacy Modal -->
+<div id="privacy-modal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.85);align-items:center;justify-content:center;padding:20px;">
+  <div style="background:#0d0d0d;border:1px solid #2e2e2e;max-width:560px;width:100%;padding:40px;position:relative;max-height:80vh;overflow-y:auto;">
+    <button onclick="closePrivacy()" style="position:absolute;top:16px;right:16px;background:none;border:none;color:#8a8a8a;font-size:20px;cursor:pointer;font-family:var(--mono);">✕</button>
+    <h2 style="font-family:var(--euro);font-weight:700;font-size:22px;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:20px;">Privacy Policy</h2>
+    <div style="font-size:13px;color:#9a9a9a;line-height:1.8;">
+      <p style="margin-bottom:16px;"><strong style="color:#fff;">What we collect</strong><br>
+      If you choose to submit your details, we collect your name, email address, years of experience, and location. We also store your quiz result type.</p>
+      <p style="margin-bottom:16px;"><strong style="color:#fff;">How we use it</strong><br>
+      Your details are used by Just Construction Recruitment consultants to reach out when a relevant role comes up. We don't pitch blindly and we don't sell your data.</p>
+      <p style="margin-bottom:16px;"><strong style="color:#fff;">Who sees it</strong><br>
+      Your submission is received by Just Construction Recruitment via Formspree. It is not shared with third parties for marketing purposes.</p>
+      <p style="margin-bottom:16px;"><strong style="color:#fff;">Your rights</strong><br>
+      You can ask us to delete your data at any time by emailing <a href="mailto:hello@just-constructionrec.com" style="color:var(--red);">hello@just-constructionrec.com</a>. We'll action it within 30 days.</p>
+      <p><strong style="color:#fff;">Cookies</strong><br>
+      This quiz doesn't use tracking cookies. No analytics are dropped on your device without consent.</p>
+    </div>
+  </div>
+</div>
+
+
+<script type="text/javascript">
+_linkedin_partner_id = "9902513";
+window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
+window._linkedin_data_partner_ids.push(_linkedin_partner_id);
+</script><script type="text/javascript">
+(function(l) {
+if (!l){window.lintrk = function(a,b){window.lintrk.q.push([a,b])};
+window.lintrk.q=[]}
+var s = document.getElementsByTagName("script")[0];
+var b = document.createElement("script");
+b.type = "text/javascript";b.async = true;
+b.src = "https://snap.licdn.com/li.lms-analytics/insight.min.js";
+s.parentNode.insertBefore(b, s);})(window.lintrk);
+</script>
+<noscript>
+<img height="1" width="1" style="display:none;" alt="" src="https://px.ads.linkedin.com/collect/?pid=9902513&fmt=gif" />
+</noscript>
+</body>
+</html>
