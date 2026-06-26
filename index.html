@@ -311,6 +311,17 @@ body{
 
 /* trait bars */
 .res-traits{margin-bottom:40px;display:flex;flex-direction:column;gap:14px;}
+
+.res-jobs{margin-bottom:40px;border:1px solid #2a2a2a;border-left:3px solid var(--red);padding:24px 26px;background:#0d0d0d;}
+.res-jobs-title{font-family:var(--euro);font-size:20px;letter-spacing:.04em;text-transform:uppercase;color:#fff;margin:0 0 6px;}
+.res-jobs-sub{font-size:14px;color:#9a9a9a;margin:0 0 18px;line-height:1.6;}
+.res-jobs-links{display:flex;flex-direction:column;gap:10px;}
+.res-job-link{display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:14px 18px;background:#141414;border:1px solid #2a2a2a;text-decoration:none;
+  transition:background .15s,border-color .15s;}
+.res-job-link:hover{background:#1c1c1c;border-color:var(--red);}
+.res-job-label{font-family:var(--euro);font-size:15px;letter-spacing:.03em;text-transform:uppercase;color:#fff;}
+.res-job-arrow{color:var(--red);font-size:18px;font-weight:bold;}
 .trait{display:flex;align-items:center;gap:16px;}
 .trait-l{font-family:var(--mono);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#cfcfcf;width:200px;flex:0 0 auto;}
 .trait-track{flex:1;height:9px;background:#171717;position:relative;}
@@ -565,6 +576,12 @@ body{
 
     <div class="res-traits" id="res-traits"></div>
 
+    <div class="res-jobs" id="res-jobs" style="display:none;">
+      <h3 class="res-jobs-title">Live roles that fit your type</h3>
+      <p class="res-jobs-sub">We're recruiting on these right now. Worth a look while you're here.</p>
+      <div class="res-jobs-links" id="res-jobs-links"></div>
+    </div>
+
     <!-- Lead capture -->
     <div class="lead-section">
       <h3 class="lead-title">Want the full read?</h3>
@@ -739,7 +756,8 @@ const RESULTS = {
     blurb:"Hyperscale. Mission Critical. The kind of programmes where one wrong call costs a week. You don't find that stressful, you find it clarifying. You're at your best when the stakes are highest, the coordination is brutal, and everyone else has gone quiet. <b>The industry needs more of you.</b>",
     traits:[["Calm under fire",90],["Coordination",95],["Detail obsessive",85],["Programme-led",88],["Mission Critical",92]],
     stamp:"DC",marqueeColor:"T1",
-    suited:"Data centres, hyperscale, complex MEP, mission-critical programmes"
+    suited:"Data centres, hyperscale, complex MEP, mission-critical programmes",
+    jobs:[{label:"Mission Critical & Data Center jobs",url:"https://www.just-constructionrec.com/en/mission-critical-data-center-jobs"},{label:"Mechanical & HVAC jobs",url:"https://www.just-constructionrec.com/en/m-and-e-hvac-jobs"}]
   },
   T2:{
     name:"The Urban\nMachine",
@@ -748,7 +766,8 @@ const RESULTS = {
     blurb:"You belong in the city. Tight logistics, multiple stakeholders, fast turnarounds, that's not a challenge for you, that's Tuesday. You communicate clearly, make calls quickly, and you know how to keep a project moving when everyone else is waiting for permission. <b>Urban GC was built for people like you.</b>",
     traits:[["Fast decisions",92],["Stakeholder fluent",88],["City logistics",85],["Communicator",90],["High-rise ready",80]],
     stamp:"GC",
-    suited:"Commercial build, high-rise, interiors, urban GC projects"
+    suited:"Commercial build, high-rise, interiors, urban GC projects",
+    jobs:[{label:"General Contracting jobs",url:"https://www.just-constructionrec.com/en/general-contracting-jobs"},{label:"Glazing jobs",url:"https://www.just-constructionrec.com/en/glazing-jobs"}]
   },
   T3:{
     name:"The Systems\nThinker",
@@ -757,16 +776,18 @@ const RESULTS = {
     blurb:"Most people see wires and pipes. You see sequences, interdependencies, and the exact point where it all falls apart if someone gets the commissioning wrong. MEP isn't a trade to you, it's a logic problem. <b>And you're very good at logic problems.</b>",
     traits:[["Technical depth",94],["Sequencing",92],["Commissioning",88],["Systems logic",95],["Hard to replace",85]],
     stamp:"MEP",
-    suited:"Mechanical, electrical, building services, technical delivery"
+    suited:"Mechanical, electrical, building services, technical delivery",
+    jobs:[{label:"Mechanical & HVAC jobs",url:"https://www.just-constructionrec.com/en/m-and-e-hvac-jobs"},{label:"Electrical jobs",url:"https://www.just-constructionrec.com/en/electrical-jobs"}]
   },
   T4:{
     name:"The Open Road\nBuilder",
     nameCard:"The Open Road Builder",
     tagline:"The best projects are the ones nobody else wants to travel to.",
-    blurb:"You're not defined by a postcode. You go where the work is good, and you make it work wherever you land. Independent, practical, and not remotely interested in office politics. <b>you're the person regional infrastructure actually gets built by.</b>",
+    blurb:"You're not defined by a zip code. You go where the work is good, and you make it work wherever you land. Independent, practical, and not remotely interested in office politics. <b>you're the person regional infrastructure actually gets built by.</b>",
     traits:[["Self-sufficient",92],["Adaptable",95],["Site-first",88],["Travel-ready",90],["Infrastructure",82]],
     stamp:"RB",
-    suited:"Regional infrastructure, industrial, community builds, travel-based projects"
+    suited:"Regional infrastructure, industrial, community builds, travel-based projects",
+    jobs:[{label:"General Contracting jobs",url:"https://www.just-constructionrec.com/en/general-contracting-jobs"},{label:"View all live jobs",url:"https://www.just-constructionrec.com/en/m-and-e-and-building-services-jobs"}]
   },
   T5:{
     name:"The Methodical\nOne",
@@ -775,7 +796,8 @@ const RESULTS = {
     blurb:"Live environments. Phased programmes. Compliance-heavy projects that punish anyone who rushes. You thrive here because you don't rush. Patient, precise, and compliance-aware. <b>you're the professional hospitals and critical facilities rely on when they can't afford a mistake.</b>",
     traits:[["Compliance-aware",95],["Phase-focused",92],["Patient",88],["Zero-defect",90],["Critical facilities",85]],
     stamp:"PRO",
-    suited:"Hospitals, labs, live environments, specialist critical facilities"
+    suited:"Hospitals, labs, live environments, specialist critical facilities",
+    jobs:[{label:"Mission Critical & Data Center jobs",url:"https://www.just-constructionrec.com/en/mission-critical-data-center-jobs"},{label:"Fire & Security jobs",url:"https://www.just-constructionrec.com/en/fire-security-jobs"}]
   },
   T6:{
     name:"The Unfinished\nArticle",
@@ -784,7 +806,8 @@ const RESULTS = {
     blurb:"High ceiling. Strong fundamentals. And a growing sense that the firm you're in isn't going to get you where you're capable of going. That's not a problem, that's just information. <b>You're not finished. You're just overdue a better platform.</b>",
     traits:[["High ceiling",90],["Progression drive",95],["Ready to scale",88],["Underutilised",85],["Needs right firm",92]],
     stamp:"UP",
-    suited:"Moving into a stronger GC, larger programmes, better structure"
+    suited:"Moving into a stronger GC, larger programmes, better structure",
+    jobs:[{label:"General Contracting jobs",url:"https://www.just-constructionrec.com/en/general-contracting-jobs"},{label:"View all live jobs",url:"https://www.just-constructionrec.com/en/m-and-e-and-building-services-jobs"}]
   },
   T7:{
     name:"The Quiet\nQuitter",
@@ -793,7 +816,8 @@ const RESULTS = {
     blurb:"You're not actually a quiet quitter. You're just overdue a real conversation. Still showing up, still delivering, but the fire's lower than it used to be, and you know why. Underpaid, under-promoted, or just stuck somewhere that stopped growing before you did. <b>This isn't a judgment, it's a pattern we see constantly. And it's fixable.</b>",
     traits:[["Underutilised",88],["Ready to move",92],["High performer",85],["Underpaid signals",90],["Overdue a chat",95]],
     stamp:"NEXT",
-    suited:"A real career conversation. Sector-agnostic."
+    suited:"A real career conversation. Sector-agnostic.",
+    jobs:[{label:"View all live jobs",url:"https://www.just-constructionrec.com/en/m-and-e-and-building-services-jobs"}]
   },
 };
 
@@ -915,6 +939,20 @@ function showResult(){
       <div class="trait-track"><div class="trait-fill" style="width:${val}%"></div></div>
       <div class="trait-v">${val}%</div>
     </div>`).join('');
+
+  // jobs that fit this type
+  const jobsWrap=document.getElementById('res-jobs');
+  const jobsLinks=document.getElementById('res-jobs-links');
+  if(r.jobs && r.jobs.length){
+    jobsLinks.innerHTML=r.jobs.map(j=>
+      `<a class="res-job-link" href="${j.url}" target="_blank" rel="noopener">
+         <span class="res-job-label">${j.label}</span>
+         <span class="res-job-arrow">&rarr;</span>
+       </a>`).join('');
+    jobsWrap.style.display='block';
+  } else {
+    jobsWrap.style.display='none';
+  }
 
   // form
   document.getElementById('form-subject').value=`Build Type Submission: ${r.nameCard}`;
